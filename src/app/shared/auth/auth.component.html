@@ -1,0 +1,92 @@
+﻿<div class="auth-page">
+  <mat-card class="auth-card">
+    <h1>Hello</h1>
+
+    <p class="subtitle">
+      @if (isRegisterMode) {
+        Create your account
+      }
+
+      @if (!isRegisterMode) {
+        Please enter your credentials
+      }
+    </p>
+
+    <form [formGroup]="credentialsForm" (ngSubmit)="submitCredentials()">
+      @if (isRegisterMode) {
+        <mat-form-field appearance="fill" class="auth-input">
+          <mat-label>Name</mat-label>
+          <input matInput type="text" formControlName="name" />
+
+          @if (name.hasError('required') ) {
+            <mat-error>Name is required.</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      <mat-form-field appearance="fill" class="auth-input">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+
+        @if (email.hasError('required')) {
+          <mat-error>Email is required.</mat-error>
+        }
+
+        @if (email.hasError('email')) {
+          <mat-error>Please enter a valid email.</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="fill" class="auth-input">
+        <mat-label>Password</mat-label>
+
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" />
+
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="hidePassword = !hidePassword"
+          [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'"
+        >
+          <mat-icon>
+            {{ hidePassword ? 'visibility' : 'visibility_off' }}
+          </mat-icon>
+        </button>
+
+        @if (password.hasError('required')) {
+          <mat-error>Password is required.</mat-error>
+        }
+
+        @if (isRegisterMode && password.hasError('minlength')) {
+          <mat-error>Password must be at least 8 characters.</mat-error>
+        }
+      </mat-form-field>
+
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+
+      <button mat-flat-button color="primary" type="submit">
+        @if (!isRegisterMode) {
+          LOGIN
+        }
+
+        @if (isRegisterMode) {
+          SIGN UP
+        }
+      </button>
+    </form>
+
+    <p class="footer">
+      @if (isRegisterMode) {
+        Already have an account?
+        <button type="button" (click)="toggleMode()">Sign in</button>
+      }
+
+      @if (!isRegisterMode) {
+        You don't have an account?
+        <button type="button" (click)="toggleMode()">Sign up</button>
+      }
+    </p>
+  </mat-card>
+</div>

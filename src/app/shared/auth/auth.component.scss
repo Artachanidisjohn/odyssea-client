@@ -1,0 +1,59 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #44527c;
+}
+
+.auth-card {
+  width: 420px;
+  padding: 40px;
+  text-align: center;
+  border-radius: 24px;
+  background: rgba(130, 141, 170, 0.78);
+}
+
+.auth-input .mat-mdc-text-field-wrapper {
+  background-color: rgba(176, 185, 207, 0.65) !important;
+  border-radius: 18px !important;
+}
+
+.subtitle {
+  margin-bottom: 32px;
+  font-size: 18px;
+  color: #555;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+button[type='submit'] {
+  height: 48px;
+  font-weight: 700;
+}
+
+.footer {
+  margin-top: 24px;
+
+  button {
+    border: 0;
+    background: transparent;
+    color: #3f51b5;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+.error {
+  margin: 0;
+  text-align: center;
+  color: #c0392b;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+
