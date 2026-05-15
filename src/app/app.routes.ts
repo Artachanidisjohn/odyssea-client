@@ -1,11 +1,16 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './shared/guards/auth.guard';
-import { AuthComponent } from './shared/auth/auth.component';
 
 export const routes: Routes = [
   {
     path: 'login',
-    component:AuthComponent
+    loadComponent: () => import('./shared/auth/auth.component').then((m) => m.AuthComponent),
+  },
+  {
+    path: 'dashboard',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./screens/dashboard/dashboard.component').then((m) => m.DashboardComponent),
   },
   {
     path: '',

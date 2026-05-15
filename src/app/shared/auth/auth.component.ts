@@ -97,7 +97,7 @@ export class AuthComponent {
       : this.authService.login(email, password);
     request.subscribe({
       next: () => {
-        this.router.navigate(['/home']);
+        this.router.navigate(['/dashboard']);
       },
       error: () => {
         this.errorMessage = this.isRegisterMode

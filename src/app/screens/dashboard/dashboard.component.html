@@ -1,0 +1,65 @@
+@if (currentUser$ | async; as user) {
+  <div class="dashboard-wrapper">
+    <nav class="top-nav">
+      <div class="nav-brand">
+        <mat-icon>dns</mat-icon>
+        <span>StackMatch</span>
+      </div>
+      <div class="nav-user">
+        <span class="user-name">{{ user.name }}</span>
+        <button mat-stroked-button color="warn" class="logout-btn" (click)="onLogout()">
+          <mat-icon>logout</mat-icon> Exit
+        </button>
+      </div>
+    </nav>
+
+    <main class="dashboard-content">
+      <mat-card class="profile-summary-card">
+        <div class="card-header-zone">
+          <h2>Welcome {{ user.name }}</h2>
+          <p>View your skills and find the right job opportunities for you.</p>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="skills-overview-section">
+          <h3>Your Active Capabilities</h3>
+
+          @if (user.skills && user.skills.length > 0) {
+            <mat-chip-set class="custom-chip-grid">
+              @for (item of user.skills; track item) {
+                <mat-chip-row class="verified-chip">
+                  <mat-icon matChipAvatar>verified</mat-icon>
+                  {{ item }}
+                </mat-chip-row>
+              }
+            </mat-chip-set>
+          } @else {
+            <div class="dashboard-empty-state">
+              <mat-icon>construction</mat-icon>
+              <p>Your technical profile is currently blank.</p>
+            </div>
+          }
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="card-action-footer">
+          <button mat-stroked-button color="primary" routerLink="/skills">
+            <mat-icon>edit_note</mat-icon> Modify Tech Stack
+          </button>
+
+          <button
+            mat-flat-button
+            color="primary"
+            class="matches-btn"
+            routerLink="/jobs"
+            [disabled]="!user.skills || user.skills.length === 0"
+          >
+            Analyze Job Matches <mat-icon>chevron_right</mat-icon>
+          </button>
+        </div>
+      </mat-card>
+    </main>
+  </div>
+}
