@@ -26,8 +26,6 @@ export class SkillsService {
 
     return this.http
       .put<User>(`${this.apiUrl}/users/${currentUser.id}/skills`, { skills })
-      .pipe(
-        tap((user) => this.authService.updateCurrentUser(user))
-      );
+      .pipe(tap((user) => this.authService.updateCurrentUser(user)));
   }
 }

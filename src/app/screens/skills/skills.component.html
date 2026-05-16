@@ -30,9 +30,6 @@
     @if (errorMessage) {
       <p class="alert error"><mat-icon>error</mat-icon> {{ errorMessage }}</p>
     }
-    @if (successMessage) {
-      <p class="alert success"><mat-icon>check_circle</mat-icon> {{ successMessage }}</p>
-    }
 
     <div class="skills-list">
       @if (skills.length > 0) {
@@ -60,7 +57,7 @@
         class="explore-btn"
         type="button"
         (click)="saveAndViewMatches()"
-        [disabled]="skills.length === 0 || isSaving"
+        [disabled]="!hasUnsavedChanges() || isSaving"
       >
         {{ isSaving ? 'Saving...' : 'Save and explore matches' }}
       </button>

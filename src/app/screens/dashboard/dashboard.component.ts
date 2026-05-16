@@ -9,7 +9,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatDivider } from '@angular/material/divider';
 
 @Component({
-  selector: 'app-dashboard ',
+  selector: 'app-dashboard',
   standalone: true,
   imports: [
     CommonModule,
@@ -18,7 +18,7 @@ import { MatDivider } from '@angular/material/divider';
     MatCardModule,
     MatChipsModule,
     MatIcon,
-    MatDivider
+    MatDivider,
   ],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.scss',
