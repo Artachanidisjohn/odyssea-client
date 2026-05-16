@@ -1,0 +1,69 @@
+<div class="skills-page">
+  <div class="skills-card">
+    <div class="top-bar">
+      <div>
+        <h1>Core Capabilities</h1>
+        <p style="padding-top: 10px">Define your tech stack to find compatible job openings.</p>
+      </div>
+      <button mat-stroked-button type="button" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon>
+        Back
+      </button>
+    </div>
+
+    <form [formGroup]="skillForm" (ngSubmit)="addSkill()" class="skill-form">
+      <div class="custom-field">
+        <input
+          class="skill-input"
+          type="text"
+          formControlName="skill"
+          placeholder="Technical Skills"
+          (keydown.enter)="$event.preventDefault(); !skill.invalid && addSkill()"
+        />
+      </div>
+
+      <button mat-stroked-button class="add-btn" type="submit" [disabled]="skill.invalid">
+        Add
+      </button>
+    </form>
+
+    @if (errorMessage) {
+      <p class="alert error"><mat-icon>error</mat-icon> {{ errorMessage }}</p>
+    }
+    @if (successMessage) {
+      <p class="alert success"><mat-icon>check_circle</mat-icon> {{ successMessage }}</p>
+    }
+
+    <div class="skills-list">
+      @if (skills.length > 0) {
+        <mat-chip-set>
+          @for (item of skills; track item) {
+            <mat-chip-row class="verified-chip">
+              {{ item }}
+              <button matChipRemove type="button" (click)="removeSkill(item)">
+                <mat-icon>close</mat-icon>
+              </button>
+            </mat-chip-row>
+          }
+        </mat-chip-set>
+      } @else {
+        <div class="empty-state">
+          <mat-icon>layers_clear</mat-icon>
+          <p>No technical capabilities added to your profile yet.</p>
+        </div>
+      }
+    </div>
+
+    <div class="actions">
+      <button
+        mat-flat-button
+        class="explore-btn"
+        type="button"
+        (click)="saveAndViewMatches()"
+        [disabled]="skills.length === 0 || isSaving"
+      >
+        {{ isSaving ? 'Saving...' : 'Save and explore matches' }}
+      </button>
+    </div>
+  </div>
+</div>

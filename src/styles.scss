@@ -43,3 +43,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   border-radius: 18px !important;
 }
 
+.dark-dialog .mat-mdc-dialog-surface {
+  background-color: #758190 !important;
+  color: #f8fafc !important;
+}

@@ -9,8 +9,8 @@ import { AuthResponse } from '../models/auth.models';
   providedIn: 'root',
 })
 export class AuthService {
-  private authTokenStorageKey = '';
-  private currentUserStorageKey = '';
+  private authTokenStorageKey = 'authToken';
+  private currentUserStorageKey = 'currentUser';
   private apiUrl = environment.apiUrl;
 
   private http = inject(HttpClient);

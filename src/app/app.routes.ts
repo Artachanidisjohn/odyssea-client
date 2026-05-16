@@ -18,6 +18,11 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
+    path: 'skills',
+    canActivate: [authGuard],
+    loadComponent: () => import('./screens/skills/skills.component').then((m) => m.SkillsComponent),
+  },
+  {
     path: '**',
     redirectTo: 'login',
   },
