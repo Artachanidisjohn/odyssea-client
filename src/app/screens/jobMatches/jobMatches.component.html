@@ -1,0 +1,85 @@
+<div class="jobs-page">
+  <div class="page-header">
+    <div>
+      <h1>Compatible Openings</h1>
+      <p>Explore opportunities matching your verified technical stack.</p>
+    </div>
+    <a mat-stroked-button routerLink="/dashboard"> <mat-icon>arrow_back</mat-icon> Dashboard </a>
+  </div>
+
+  <div class="jobs-grid">
+    @for (job of matchedJobs; track job.id) {
+      <mat-card class="job-card">
+        <mat-card-header>
+          <div class="company-avatar">
+            <mat-icon>business</mat-icon>
+          </div>
+          <div class="header-titles">
+            <mat-card-title>{{ job.title }}</mat-card-title>
+            <mat-card-subtitle>
+              <span>{{ job.company }}</span>
+              <span>•</span>
+              <span> <mat-icon>place</mat-icon> {{ job.location }} </span>
+            </mat-card-subtitle>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="match-reason">
+            <span class="reason-label">Matched via your stack:</span>
+            <mat-chip-set>
+              @for (match of job.matchedSkills; track match) {
+                <mat-chip-row class="overlap-chip">
+                  <mat-icon matChipAvatar>check_circle</mat-icon>
+                  {{ match }}
+                </mat-chip-row>
+              }
+            </mat-chip-set>
+          </div>
+
+          <div>
+            <span class="reason-label">Full job requirements:</span>
+            <div class="tags-badge-row">
+              @for (reqSkill of job.requiredSkills; track reqSkill) {
+                <span class="tech-badge">{{ reqSkill }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="match-summary">
+            <div class="match-summary-header">
+              <span class="match-title">Skill match</span>
+              <span class="match-score">
+                {{ job.matchedSkills?.length || 0 }} / {{ job.requiredSkills.length || 0 }}
+              </span>
+            </div>
+
+            <div class="match-progress">
+              <div
+                class="match-progress-fill"
+                [style.width.%]="
+                  ((job.matchedSkills?.length || 0) / (job.requiredSkills.length || 1)) * 100
+                "
+              ></div>
+            </div>
+
+            <span class="match-text">
+              {{ job.matchedSkills?.length || 0 }} of {{ job.requiredSkills.length || 0 }} skills
+              matched
+            </span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    } @empty {
+      <div class="empty-matches-state">
+        <mat-icon class="fallback-icon">manage_search</mat-icon>
+        <h2>No direct matches found</h2>
+        <p>
+          Try adding more engineering capabilities or broader technical tags to update your career
+          alignments.
+        </p>
+        <button mat-flat-button class="redirect-btn" routerLink="/skills">Expand Tech Stack</button>
+      </div>
+    }
+  </div>
+</div>

@@ -23,6 +23,12 @@ export const routes: Routes = [
     loadComponent: () => import('./screens/skills/skills.component').then((m) => m.SkillsComponent),
   },
   {
+    path: 'jobs',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./screens/jobMatches/jobMatches.component').then((m) => m.JobMatchesComponent),
+  },
+  {
     path: '**',
     redirectTo: 'login',
   },
