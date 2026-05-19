@@ -1,59 +1,86 @@
-# Odyssea
+# Job Skills Matcher Client
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+Angular frontend for the exercise.
 
-## Development server
+The application allows a user to register, log in, save their skills, and view job opportunities that match at least one of their saved skills.
 
-To start a local development server, run:
+## Related Repositories
+
+- Backend API: https://github.com/Artachanidisjohn/job-skills-matcher-api
+
+## Features
+
+- User registration
+- User login
+- JWT authentication handling on the client
+- Skills input and update form
+- Job matches page
+- Responsive layout for desktop and mobile
+
+## Tech Stack
+
+- Angular
+- TypeScript
+- HTML / SCSS
+- Angular HttpClient
+- Angular Router
+- Docker
+- Nginx
+
+## Setup and Run Instructions
+
+Make sure you have installed:
+
+- Node.js version 22.21.1
+- npm
+- Angular CLI version 20.3.9
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run locally
 
 ```bash
 ng serve
 ```
+The app will be available at: http://localhost:4200
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Run with Docker
 
-## Code scaffolding
+The frontend can also be run with Docker. The Dockerfile builds the Angular app and serves it with Nginx.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Build the image
 
 ```bash
-ng generate --help
+docker build -t job-skills-matcher-client .
 ```
 
-## Building
-
-To build the project run:
+### Run the container
 
 ```bash
-ng build
+docker run -p 4200:80 job-skills-matcher-client
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The app will be available at: http://localhost:4200
 
-## Running unit tests
+## Approach
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+I built the frontend as a separate Angular app.
 
-```bash
-ng test
-```
+It has separate pages for login, registration, skills, and job matches. The app uses Angular Router for navigation and Angular services to call the backend API.
 
-## Running end-to-end tests
+After login, the JWT token is saved on the client and used for requests that need authentication.
 
-For end-to-end (e2e) testing, run:
+## Why this stack
 
-```bash
-ng e2e
-```
+I chose Angular because it is the framework I am most familiar with, so I could focus more on the actual exercise instead of spending time on setup or learning Vue.js.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Angular also provides a good structure for separating pages, services, routing, and authentication logic.
 
-## Additional Resources
+Docker and Nginx were used so the frontend can be built and served in a production-like environment.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
