@@ -74,13 +74,6 @@ It has separate pages for login, registration, skills, and job matches. The app 
 
 After login, the JWT token is saved on the client and used for requests that need authentication.
 
-## Why this stack
-
-I chose Angular because it is the framework I am most familiar with, so I could focus more on the actual exercise instead of spending time on setup or learning Vue.js.
-
-Angular also provides a good structure for separating pages, services, routing, and authentication logic.
-
-Docker and Nginx were used so the frontend can be built and served in a production-like environment.
 
 
 
